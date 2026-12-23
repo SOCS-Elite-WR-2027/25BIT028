@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1022" />
+  <meta name="description" content="Shielda - Your personal cyber safety guide. Learn to spot threats, protect your data, and stay safe online." />
+  <title>Shielda – Your Personal Cyber Safety Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <div class="brand-mark">🛡️</div>
+          <div class="brand-text">
+            <span class="brand-name">Shielda</span>
+            <span class="brand-tag">Cyber Safety Guide</span>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <p class="nav-section">Main</p>
+        <button class="nav-item active" data-page="home"><span class="nav-ico">🏠</span><span class="nav-label">Home</span></button>
+        <button class="nav-item" data-page="dashboard"><span class="nav-ico">📊</span><span class="nav-label">Dashboard</span></button>
+        <button class="nav-item" data-page="learn"><span class="nav-ico">📚</span><span class="nav-label">Learn</span><span class="nav-count" id="navCountLearn">8</span></button>
+        <button class="nav-item" data-page="quiz"><span class="nav-ico">🎯</span><span class="nav-label">Quiz</span></button>
+        <button class="nav-item" data-page="scenarios"><span class="nav-ico">🧠</span><span class="nav-label">Scenarios</span></button>
+        <p class="nav-section">Resources</p>
+        <button class="nav-item" data-page="reference"><span class="nav-ico">⚡</span><span class="nav-label">Quick Reference</span></button>
+        <button class="nav-item" data-page="bookmarks"><span class="nav-ico">★</span><span class="nav-label">Bookmarks</span></button>
+        <button class="nav-item" data-page="profile"><span class="nav-ico">👤</span><span class="nav-label">Profile</span></button>
+        <p class="nav-section">System</p>
+        <button class="nav-item" data-page="admin"><span class="nav-ico">⚙️</span><span class="nav-label">Admin</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="nav-item theme-toggle" id="themeToggle">☀️ <span class="nav-label">Light Mode</span></button>
+        <div class="sidebar-note">
+          <span class="dot-live"></span> Stay safe online
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+          <div class="topbar-brand-mobile">
+            <span class="brand-mark sm">🛡️</span>
+            <span class="brand-name">Shielda</span>
+          </div>
+        </div>
+        <div class="search-bar">
+          <span class="search-ico">🔎</span>
+          <input id="globalSearch" class="search-input" type="search" placeholder="Search topics, tips, glossary..." aria-label="Search" />
+          <button class="search-go" id="globalSearchBtn" aria-label="Search">↵</button>
+        </div>
+        <div class="topbar-right">
+          <button class="pill pill-cyan top-pill" id="topEmergency" title="Quick Reference">🆘 Quick Help</button>
+          <button class="avatar-btn" id="topProfile" aria-label="Profile">G</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="page-home" class="page active"></div>
+        <div id="page-dashboard" class="page"></div>
+        <div id="page-learn" class="page"></div>
+        <div id="page-topic" class="page"></div>
+        <div id="page-quiz" class="page"></div>
+        <div id="page-scenarios" class="page"></div>
+        <div id="page-reference" class="page"></div>
+        <div id="page-bookmarks" class="page"></div>
+        <div id="page-profile" class="page"></div>
+        <div id="page-admin" class="page"></div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-left">
+          <span class="brand-mark sm">🛡️</span>
+          <div>
+            <div class="footer-name">Shielda</div>
+            <div class="footer-tag">Stay Aware. Stay Secure. Stay Shielda.</div>
+          </div>
+        </div>
+        <div class="footer-right">
+          <p>Educational awareness platform. Not a substitute for professional cybersecurity or legal assistance.</p>
+          <p class="muted small">© 2026 Shielda · For learning and awareness purposes only.</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

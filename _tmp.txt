@@ -1,0 +1,44 @@
+﻿          <div class="panel-head"><h3>🕘 Recent Quiz Activity</h3></div>
+          ${recent.length ? `<div class="recent-list">${recent.map(r=>`
+            <div class="recent-item">
+              <div><div class="recent-title">${esc(r.topic)}</div><div class="muted small">${fmtDate(r.date)} · ${esc(r.level||'')}</div></div>
+              <span class="pill ${r.percent>=60?'pill-green':'pill-warn'}">${r.percent}%</span>
+            </div>`).join("")}</div>` : `<p class="muted">No quizzes taken yet. <button class="link-btn" id="dashTakeQuiz">Take one now</button></p>`}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>🚀 Quick Access</h3><span class="muted small">Jump back in</span></div>
+        <div class="quick-grid">
+          ${D.modules.slice(0,4).map(m=>`
+            <button class="quick-card" data-open-topic="${m.id}">
+              <span class="qc-icon">${m.icon}</span>
+              <span class="qc-title">${esc(m.title)}</span>
+              <span class="qc-arrow">→</span>
+            </button>`).join("")}
+        </div>
+      </div>
+
+      <div class="panel emergency-panel">
+        <div class="panel-head"><h3>🆘 Emergency Cyber Safety Reference</h3></div>
+        <p class="muted">If you suspect financial cyber fraud in India, act fast:</p>
+        <div class="emergency-actions">
+          <a class="btn btn-danger" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">Report at cybercrime.gov.in</a>
+          <div class="helpline"><span class="helpline-label">Helpline</span><span class="helpline-num">1930</span></div>
+          <button class="btn btn-ghost" id="dashRef">Open Quick Reference</button>
+        </div>
+        <p class="small muted" style="margin-top:10px">Also contact your bank/payment provider immediately. Shielda provides educational guidance, not official legal or emergency advice.</p>
+      </div>
+    `;
+    $("#newTip").onclick = () => { state.dailyTipIndex = (state.dailyTipIndex + 1) % D.dailyTips.length; save(); renderDashboard(); };
+    const tq = $("#dashTakeQuiz"); if (tq) tq.onclick = () => navigate("quiz");
+    $("#dashRef").onclick = () => navigate("reference");
+    bindModuleCards($("#page-dashboard"));
+  }
+  function renderLearn() {
+    const q = ($("#learnSearch")?.value || "").toLowerCase().trim();
+    const cat = window._learnCat || "All";
+    const cats = ["All", ...new Set(D.modules.map(m=>m.category))];
+    const filtered = D.modules.filter(m => {
+      const matchCat = cat === "All" || m.category === cat;
+      const hay = (m.title+" "+m.summary+" "+m.category).toLowerCase();

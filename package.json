@@ -1,0 +1,9 @@
+﻿{
+  "name": "shielda",
+  "version": "1.0.0",
+  "description": "Shielda - Your Personal Cyber Safety Guide",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
